@@ -29,7 +29,7 @@ export default function Footer() {
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-[1.15fr_0.75fr_1.1fr_1.2fr] gap-8 lg:gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-5">
@@ -124,7 +124,7 @@ export default function Footer() {
                 <Mail className="w-5 h-5 text-accent mt-0.5 shrink-0" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-accent transition-colors break-all"
+                  className="hover:text-accent transition-colors whitespace-nowrap text-sm sm:text-[15px]"
                 >
                   {SITE_CONFIG.email}
                 </a>
