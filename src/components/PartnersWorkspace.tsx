@@ -238,15 +238,17 @@ export function PartnersWorkspace() {
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Send via Email Client</span>
                   </a>
-                  <a
-                    href={whatsapp.href}
-                    target={whatsapp.isConfigured ? '_blank' : undefined}
-                    rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Send via WhatsApp Desk</span>
-                  </a>
+                  {whatsapp.isConfigured && (
+                    <a
+                      href={whatsapp.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Send via WhatsApp Desk</span>
+                    </a>
+                  )}
                 </div>
               </div>
             )}

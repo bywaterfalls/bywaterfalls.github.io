@@ -160,7 +160,7 @@ export function SiteFooter() {
                 >
                   {whatsapp.isConfigured
                     ? `WhatsApp (${whatsapp.label})`
-                    : 'WhatsApp Desk (email fallback)'}
+                    : 'Email Pilot Desk'}
                 </a>
               </p>
               <p className="text-slate-400">{SITE_CONFIG.shortLocation}</p>

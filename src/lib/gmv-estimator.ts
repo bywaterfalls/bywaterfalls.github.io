@@ -16,11 +16,11 @@ export const CADENCE_OPTIONS = [
 
 export interface EstimatorInput {
   gmvCr: number;
-  marketplacePct: number; // 0..100
-  quickCommercePct: number; // 0..100
-  d2cPct: number; // 0..100
+  marketplacePct: number; // non-negative; normalized proportionally if sum !== 100
+  quickCommercePct: number; // non-negative; normalized proportionally if sum !== 100
+  d2cPct: number; // non-negative; normalized proportionally if sum !== 100
   categoryMultiplier: number;
-  codSharePct: number; // 0..80
+  codSharePct: number; // clamped to 0..80
   cadenceMultiplier: number;
 }
 
@@ -32,20 +32,64 @@ export interface EstimatorOutput {
   annualizedCr: number;
   urgent15dLakhs: number;
   rD2cPct: number;
+  channelNormalized: boolean;
+  effectiveMix: {
+    marketplacePct: number;
+    quickCommercePct: number;
+    d2cPct: number;
+  };
 }
 
+/**
+ * Estimates monthly marketplace, Quick Commerce, and D2C/COD leakage.
+ *
+ * Channel mix invariant:
+ * - Negative channel inputs are clamped to 0.
+ * - Positive non-100 channel totals are normalized proportionally to sum to 100%.
+ * - Throws a RangeError when the channel total is <= 0 or required numbers are non-finite.
+ */
 export function calculateGmvLeakage(input: EstimatorInput): EstimatorOutput {
+  if (
+    !Number.isFinite(input.gmvCr) ||
+    input.gmvCr < 0 ||
+    !Number.isFinite(input.categoryMultiplier) ||
+    input.categoryMultiplier <= 0 ||
+    !Number.isFinite(input.cadenceMultiplier) ||
+    input.cadenceMultiplier <= 0 ||
+    !Number.isFinite(input.codSharePct) ||
+    !Number.isFinite(input.marketplacePct) ||
+    !Number.isFinite(input.quickCommercePct) ||
+    !Number.isFinite(input.d2cPct)
+  ) {
+    throw new RangeError('Estimator inputs must be finite positive numbers.');
+  }
+
+  const mRaw = Math.max(0, input.marketplacePct);
+  const qRaw = Math.max(0, input.quickCommercePct);
+  const dRaw = Math.max(0, input.d2cPct);
+  const channelSum = mRaw + qRaw + dRaw;
+
+  if (channelSum <= 0) {
+    throw new RangeError('Channel mix percentages must sum to more than 0.');
+  }
+
+  const wm = mRaw / channelSum;
+  const wq = qRaw / channelSum;
+  const wd = dRaw / channelSum;
+  const channelNormalized = Math.abs(channelSum - 100) > 1e-6;
+
   const gLakhs = 100 * input.gmvCr;
-  const wm = input.marketplacePct / 100;
-  const wq = input.quickCommercePct / 100;
-  const wd = input.d2cPct / 100;
-  const c = input.codSharePct / 100;
+  const clampedCodPct = Math.min(80, Math.max(0, input.codSharePct));
+  const c = clampedCodPct / 100;
 
   const rm = 1.65;
   const rq = 2.1;
   const rd = 0.35 * (1 - c) + 1.4 * c + 0.5;
 
-  const rawMid = (wm * rm + wq * rq + wd * rd) * input.categoryMultiplier * input.cadenceMultiplier;
+  const rawMid =
+    (wm * rm + wq * rq + wd * rd) *
+    input.categoryMultiplier *
+    input.cadenceMultiplier;
   const rMidPct = Math.min(3.8, Math.max(0.8, rawMid));
   const rLowPct = Math.max(0.6, 0.7 * rMidPct);
   const rHighPct = Math.min(4.0, 1.3 * rMidPct);
@@ -62,6 +106,12 @@ export function calculateGmvLeakage(input: EstimatorInput): EstimatorOutput {
     annualizedCr,
     urgent15dLakhs,
     rD2cPct: rd,
+    channelNormalized,
+    effectiveMix: {
+      marketplacePct: wm * 100,
+      quickCommercePct: wq * 100,
+      d2cPct: wd * 100,
+    },
   };
 }
 
@@ -70,16 +120,19 @@ export function rebalanceChannelMix(
   newValue: number,
   current: { m: number; q: number; d: number }
 ): { m: number; q: number; d: number } {
-  const v = Math.min(100, Math.max(0, Math.round(newValue)));
+  const safeVal = Number.isFinite(newValue) ? newValue : 0;
+  const v = Math.min(100, Math.max(0, Math.round(safeVal)));
   const remainder = 100 - v;
 
   const distribute = (a: number, b: number): [number, number] => {
-    const sum = a + b;
+    const safeA = Number.isFinite(a) ? Math.max(0, a) : 0;
+    const safeB = Number.isFinite(b) ? Math.max(0, b) : 0;
+    const sum = safeA + safeB;
     if (sum === 0) {
       const first = Math.floor(remainder / 2);
       return [first, remainder - first];
     }
-    const first = Math.round((remainder * a) / sum);
+    const first = Math.round((remainder * safeA) / sum);
     return [first, remainder - first];
   };
 

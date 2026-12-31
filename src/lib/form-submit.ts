@@ -27,7 +27,7 @@ export async function submitInquiry(params: {
     return {
       mode: 'fallback',
       message:
-        'Live form webhook is not yet wired on this static build. Your structured inquiry is ready below—click to open your email client or send via WhatsApp Desk.',
+        'Your structured inquiry is prepared below—send it directly through your email client for a written response within 1 business day.',
       mailtoHref,
     };
   }
@@ -74,7 +74,7 @@ export async function submitInquiry(params: {
     return {
       mode: 'fallback',
       message:
-        'Direct submission could not reach the endpoint right now. Use the pre-filled email or WhatsApp Desk link below to send your request instantly.',
+        'Direct submission is temporarily unavailable. Use the pre-filled email link below to send your request instantly.',
       mailtoHref,
     };
   }

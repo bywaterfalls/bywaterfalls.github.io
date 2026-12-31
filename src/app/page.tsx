@@ -5,6 +5,7 @@ import {
   Clock,
   FileCheck2,
   Lock,
+  Mail,
   MessageSquare,
   Scale,
   ShieldCheck,
@@ -800,8 +801,17 @@ export default function HomePage() {
               rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
               className="wf-btn-secondary-dark text-sm sm:text-base"
             >
-              <MessageSquare className="h-4 w-4" aria-hidden="true" />
-              <span>Message Pilot Desk on WhatsApp</span>
+              {whatsapp.isConfigured ? (
+                <>
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <span>Message Pilot Desk on WhatsApp</span>
+                </>
+              ) : (
+                <>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Email Pilot Desk</span>
+                </>
+              )}
             </a>
           </div>
         </div>

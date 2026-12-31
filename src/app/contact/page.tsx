@@ -127,7 +127,9 @@ export default function ContactPage() {
                     aria-hidden="true"
                   />
                   <h3 className="mt-3 text-base font-semibold text-wf-navy-900">
-                    1:1 WhatsApp Desk
+                    {whatsapp.isConfigured
+                      ? '1:1 WhatsApp Desk'
+                      : 'Direct Pilot Desk'}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-wf-ink-body">
                     Fastest route for active 3–7 day expiry batches and
@@ -142,7 +144,7 @@ export default function ContactPage() {
                 >
                   {whatsapp.isConfigured
                     ? 'Open WhatsApp Desk'
-                    : 'WhatsApp Desk (Email Fallback)'}
+                    : 'Email Pilot Desk'}
                 </a>
               </div>
 

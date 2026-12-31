@@ -3,9 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, MessageSquare, X } from 'lucide-react';
+import { Mail, Menu, MessageSquare, X } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { NAV_ITEMS, getWhatsAppHref } from '@/config/site-config';
+
+function normalizeRoute(value: string): string {
+  const trimmed = value.trim().replace(/\/+$/, '');
+  return trimmed || '/';
+}
 
 export function SiteHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -16,7 +21,10 @@ export function SiteHeader() {
 
   const isActive = (href: string) => {
     if (href.startsWith('/#')) return false;
-    return pathname === href || pathname.startsWith(href);
+    const current = normalizeRoute(pathname);
+    const target = normalizeRoute(href);
+    if (target === '/') return current === '/';
+    return current === target || current.startsWith(`${target}/`);
   };
 
   return (
@@ -26,6 +34,7 @@ export function SiteHeader() {
           href="/"
           className="inline-flex shrink-0 items-center rounded-md py-1"
           aria-label="Waterfalls Home"
+          aria-current={isActive('/') ? 'page' : undefined}
         >
           <BrandMark />
         </Link>
@@ -95,6 +104,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
+                  aria-current={active ? 'page' : undefined}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                     active
                       ? 'bg-wf-surface-slate text-wf-blue-text'
@@ -108,9 +118,14 @@ export function SiteHeader() {
             <Link
               href="/contact/"
               onClick={() => setDrawerOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-wf-ink-body hover:bg-wf-surface-slate hover:text-wf-navy-900"
+              aria-current={isActive('/contact/') ? 'page' : undefined}
+              className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                isActive('/contact/')
+                  ? 'bg-wf-surface-slate text-wf-blue-text'
+                  : 'text-wf-ink-body hover:bg-wf-surface-slate hover:text-wf-navy-900'
+              }`}
             >
-              Contact & Pilot Desk
+              Contact &amp; Pilot Desk
             </Link>
             <div className="mt-3 flex flex-col gap-2 border-t border-wf-border pt-3">
               <Link
@@ -127,8 +142,23 @@ export function SiteHeader() {
                 onClick={() => setDrawerOpen(false)}
                 className="wf-btn-secondary-light w-full text-sm text-wf-emerald-text"
               >
-                <MessageSquare className="h-4 w-4 text-wf-emerald-recovery" aria-hidden="true" />
-                <span>WhatsApp Pilot Desk</span>
+                {whatsapp.isConfigured ? (
+                  <>
+                    <MessageSquare
+                      className="h-4 w-4 text-wf-emerald-recovery"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp Pilot Desk</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail
+                      className="h-4 w-4 text-wf-blue-text"
+                      aria-hidden="true"
+                    />
+                    <span>Email Pilot Desk</span>
+                  </>
+                )}
               </a>
             </div>
           </nav>

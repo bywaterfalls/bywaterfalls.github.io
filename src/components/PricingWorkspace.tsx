@@ -636,14 +636,21 @@ export function PricingWorkspace() {
                 rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
                 className="flex items-center gap-3 rounded-lg border border-wf-border bg-wf-surface-slate px-4 py-3 text-sm font-medium text-wf-navy-900 hover:bg-slate-100"
               >
-                <MessageSquare
-                  className="h-5 w-5 text-wf-emerald-recovery"
-                  aria-hidden="true"
-                />
+                {whatsapp.isConfigured ? (
+                  <MessageSquare
+                    className="h-5 w-5 text-wf-emerald-recovery"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Mail
+                    className="h-5 w-5 text-wf-blue-text"
+                    aria-hidden="true"
+                  />
+                )}
                 <span>
                   {whatsapp.isConfigured
                     ? `WhatsApp Pilot Desk (${whatsapp.label})`
-                    : 'WhatsApp Pilot Desk (email fallback until number wired)'}
+                    : 'Email Pilot Desk'}
                 </span>
               </a>
 
@@ -663,8 +670,8 @@ export function PricingWorkspace() {
                 />
                 <span>
                   {calendlyLive
-                    ? 'Book a 15-Min Walkthrough (Calendly)'
-                    : 'Request 15-Min Walkthrough (Email Fallback)'}
+                    ? 'Book a 15-Min Walkthrough'
+                    : 'Request a 15-Min Walkthrough'}
                 </span>
               </a>
             </div>
@@ -807,17 +814,17 @@ export function PricingWorkspace() {
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Send via Email Client</span>
                     </a>
-                    <a
-                      href={whatsapp.href}
-                      target={whatsapp.isConfigured ? '_blank' : undefined}
-                      rel={
-                        whatsapp.isConfigured ? 'noopener noreferrer' : undefined
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
-                    >
-                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send via WhatsApp Desk</span>
-                    </a>
+                    {whatsapp.isConfigured && (
+                      <a
+                        href={whatsapp.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
+                      >
+                        <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Send via WhatsApp Desk</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               )}

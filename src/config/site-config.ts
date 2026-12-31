@@ -1,41 +1,48 @@
 /**
  * Centralized configuration for Waterfalls (https://bywaterfalls.github.io/).
  *
- * Domain migration checklist (once custom domain is registered):
- * - Swap `siteUrl` to "https://yourdomain.com"
- * - Swap `contactEmail` -> "hello@yourdomain.com"
- * - Swap `partnersEmail` -> "partners@yourdomain.com"
- * - Swap `privacyEmail` -> "privacy@yourdomain.com"
- * - Swap `securityEmail` -> "security@yourdomain.com"
- * - Replace `whatsappNumber` with real digits (country code 91, no + or spaces)
- * - Replace `calendlyUrl` with live scheduling URL
- * - Replace `formEndpoint` with live Formspree/Web3Forms endpoint URL
+ * All deployment-specific contact endpoints and custom-domain email addresses
+ * can be supplied at build time via NEXT_PUBLIC_* environment variables
+ * (see .env.example). When WhatsApp, Calendly, or form webhooks are omitted,
+ * the UI falls back cleanly to direct email workflows.
  */
 
+export function normalizeBasePath(raw: string): string {
+  const trimmed = raw.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}` : '';
+}
+
+const DEFAULT_EMAIL = 'madhavpani2209@gmail.com';
+
 export const SITE_CONFIG = {
-  siteUrl: 'https://bywaterfalls.github.io',
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') ||
+    'https://bywaterfalls.github.io',
+  basePath: normalizeBasePath(process.env.NEXT_PUBLIC_BASE_PATH ?? ''),
   brandName: 'Waterfalls',
   legalEntity: "Madhav Pani, Sole Proprietor, trading as 'Waterfalls'",
   legalOwner: 'Madhav Pani',
   location: 'Bhubaneswar, Odisha, India',
   shortLocation: 'Bhubaneswar, Odisha',
 
-  // Swap to hello@yourdomain.com once custom domain is registered
-  contactEmail: 'madhavpani2209@gmail.com',
-  // Swap to partners@yourdomain.com once custom domain is registered
-  partnersEmail: 'madhavpani2209@gmail.com',
-  // Swap to privacy@yourdomain.com once custom domain is registered
-  privacyEmail: 'madhavpani2209@gmail.com',
-  // Swap to security@yourdomain.com once custom domain is registered
-  securityEmail: 'madhavpani2209@gmail.com',
+  // Override via NEXT_PUBLIC_*_EMAIL once custom-domain mailboxes are live
+  contactEmail:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_EMAIL,
+  partnersEmail:
+    process.env.NEXT_PUBLIC_PARTNERS_EMAIL?.trim() || DEFAULT_EMAIL,
+  privacyEmail:
+    process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || DEFAULT_EMAIL,
+  securityEmail:
+    process.env.NEXT_PUBLIC_SECURITY_EMAIL?.trim() || DEFAULT_EMAIL,
 
-  whatsappNumber: '[INSERT_WHATSAPP_NUMBER_WITH_91]',
-  calendlyUrl: '[INSERT_CALENDLY_URL]',
-  formEndpoint:
-    process.env.NEXT_PUBLIC_FORM_ENDPOINT ??
-    '[INSERT_FORMSPREE_OR_WEB3FORMS_ENDPOINT]',
-  web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? '',
+  // Digits only with country code (e.g. "919XXXXXXXXX")
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '',
+  // Full HTTPS scheduling link (e.g. "https://calendly.com/...")
+  calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || '',
+  // Full HTTPS Formspree/Web3Forms endpoint URL
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() || '',
+  web3formsAccessKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || '',
 
   lastReviewedLabel: 'December 2026',
   lastReviewedIso: '2026-12-31',
@@ -64,9 +71,18 @@ export const NAV_ITEMS = [
   { label: 'Partners', href: '/partners/' },
 ] as const;
 
-export function withBasePath(path: string): string {
-  const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${SITE_CONFIG.basePath}${normalized}`;
+/**
+ * Joins a relative asset or route path against `basePath`, normalizing empty,
+ * non-leading-slash, and trailing-slash values without producing double slashes.
+ */
+export function withBasePath(
+  path: string,
+  basePath: string = SITE_CONFIG.basePath
+): string {
+  const base = normalizeBasePath(basePath);
+  const cleanedPath = path.trim().replace(/^\/+/, '');
+  if (!cleanedPath) return base ? `${base}/` : '/';
+  return `${base}/${cleanedPath}`;
 }
 
 export function isPlaceholderValue(value: string): boolean {
@@ -75,30 +91,41 @@ export function isPlaceholderValue(value: string): boolean {
 }
 
 export function hasConfiguredWhatsApp(): boolean {
-  return !isPlaceholderValue(SITE_CONFIG.whatsappNumber) && /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber.replace(/\D/g, ''));
+  return (
+    !isPlaceholderValue(SITE_CONFIG.whatsappNumber) &&
+    /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber.replace(/\D/g, ''))
+  );
 }
 
-export function buildWhatsAppUrl(message: string): string {
+export function buildWhatsAppUrl(
+  message: string,
+  fallbackEmail: string = SITE_CONFIG.contactEmail
+): string {
   const encoded = encodeURIComponent(message);
   if (hasConfiguredWhatsApp()) {
     const digits = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
     return `https://wa.me/${digits}?text=${encoded}`;
   }
-  return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    'Waterfalls WhatsApp Pilot Desk Inquiry'
+  return `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+    'Waterfalls Pilot Desk Inquiry'
   )}&body=${encoded}`;
 }
 
-export function getWhatsAppHref(message: string): {
+export function getWhatsAppHref(
+  message: string,
+  fallbackEmail: string = SITE_CONFIG.contactEmail
+): {
   href: string;
   isConfigured: boolean;
   label: string;
 } {
   const configured = hasConfiguredWhatsApp();
   return {
-    href: buildWhatsAppUrl(message),
+    href: buildWhatsAppUrl(message, fallbackEmail),
     isConfigured: configured,
-    label: configured ? `+${SITE_CONFIG.whatsappNumber.replace(/\D/g, '')}` : 'WhatsApp Desk (configure number)',
+    label: configured
+      ? `+${SITE_CONFIG.whatsappNumber.replace(/\D/g, '')}`
+      : 'Email Pilot Desk',
   };
 }
 
