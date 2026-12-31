@@ -1,0 +1,37 @@
+# Waterfalls
+
+> 24-hour marketplace, Quick Commerce, 3PL/COD, and payment-gateway cash recovery and reconciliation strictly via read-only, Zero-PII CSV exports for Indian D2C brands.
+
+## Operator & Legal Identity
+- Legal Entity: Madhav Pani, Sole Proprietor, trading as "Waterfalls" (Bhubaneswar, Odisha, India)
+- Website: https://bywaterfalls.github.io/
+- Contact / Security / Privacy / Partner Desk: madhavpani2209@gmail.com
+- Scope Notice: Independent commercial data-reconciliation and cash-recovery service. Not a practicing Chartered Accountancy firm under the CA Act 1949, statutory auditor, tax practitioner, or legal counsel.
+- Certifications Disclosure: Waterfalls does NOT currently hold third-party ISO 27001 or SOC 2 Type II certifications. Day-45 cryptographic purge procedures are aligned with NIST SP 800-88 Rev. 2 Purge guidance.
+
+## Core Service Facts
+- Input: Read-only, Annex B-1 Zero-PII CSV exports ONLY (zero Seller Central, 3PL, PG, or bank logins, OTPs, or API tokens).
+- Processing: Deterministic Order-ID, SKU, AWB, and UTR forensic reconciliation. Contractual ban on training public or third-party AI models.
+- Turnaround SLA: 24 hours (10% batch fee credit on SLA breach).
+- Billing: Verified Cash Recovered only. ₹0 upfront setup, ₹0 on flagged/denied claims, ₹0 on routine pending payouts or auto-reimbursements, ₹0 on found/restocked physical inventory.
+- Clawback Shield: 60-Day Marketplace Clawback Shield (100% fee credit or 10-business-day direct bank refund).
+- Retention & Breach SLA: Day-45 cryptographic purge + Annex B-2 SHA-256 certificate; 365-day India zero-PII operational logs; 3-hour client breach notice SLA.
+- Exit Terms: Zero auto-renewal price hikes, zero pilot auto-conversion, mutual 15–30 day termination for convenience.
+
+## Key Routes
+- Home & Illustrative Sample 24-Hr Report: https://bywaterfalls.github.io/
+- Security & Trust Center (Local CSV Header Checker): https://bywaterfalls.github.io/security/
+- Pricing, 24-Hr Pilot & GMV Leak Estimator: https://bywaterfalls.github.io/pricing/
+- Universal Partner Program (20% Rev Share / ICAI-Safe 20% Client Fee Credit): https://bywaterfalls.github.io/partners/
+- Channels & Claim Deadlines Hub (17 Indian Platforms, Dec 2026): https://bywaterfalls.github.io/channels/
+- Contact & Vendor Profile: https://bywaterfalls.github.io/contact/
+- Privacy Policy & DPDP Notice: https://bywaterfalls.github.io/legal/privacy-policy/
+- Website Terms of Use: https://bywaterfalls.github.io/legal/terms/
+- Non-Advisory Disclaimer: https://bywaterfalls.github.io/legal/disclaimer/
+- Printable 1-Page Security Overview: https://bywaterfalls.github.io/legal/security-overview/
+
+## Supported 17-Platform CSV Ecosystem (Non-Affiliated)
+- Marketplaces (6): Amazon.in, Flipkart, Myntra, Nykaa, Meesho, AJIO
+- Quick Commerce (3): Blinkit, Zepto, Swiggy Instamart
+- D2C & 3PLs (4): Shopify, Shiprocket, Delhivery, XpressBees
+- Payment Gateways (4): Razorpay, Cashfree, PayU, Stripe
