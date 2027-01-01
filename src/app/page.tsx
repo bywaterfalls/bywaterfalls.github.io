@@ -6,7 +6,6 @@ import {
   FileCheck2,
   Lock,
   Mail,
-  MessageSquare,
   Scale,
   ShieldCheck,
   XCircle,
@@ -18,7 +17,7 @@ import { SampleReportWidget } from '@/components/SampleReportWidget';
 import {
   PLATFORM_LIST,
   SITE_CONFIG,
-  getWhatsAppHref,
+  getPilotEmailHref,
 } from '@/config/site-config';
 import { CFO_FAQS } from '@/data/home-data';
 import {
@@ -65,9 +64,7 @@ const jsonLd = buildJsonLdGraph([
 ]);
 
 export default function HomePage() {
-  const whatsapp = getWhatsAppHref(
-    'Hi Waterfalls Pilot Desk — I want to start a 24-hour read-only Zero-PII CSV pilot.'
-  );
+  const pilotEmailHref = getPilotEmailHref();
 
   return (
     <>
@@ -796,22 +793,11 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
-              href={whatsapp.href}
-              target={whatsapp.isConfigured ? '_blank' : undefined}
-              rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
+              href={pilotEmailHref}
               className="wf-btn-secondary-dark text-sm sm:text-base"
             >
-              {whatsapp.isConfigured ? (
-                <>
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                  <span>Message Pilot Desk on WhatsApp</span>
-                </>
-              ) : (
-                <>
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Email Pilot Desk</span>
-                </>
-              )}
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email Pilot Desk</span>
             </a>
           </div>
         </div>

@@ -192,7 +192,7 @@ export default function SecurityOverviewPage() {
                 <p className="font-semibold text-wf-navy-900">
                   Exclusive Jurisdiction
                 </p>
-                <p>Laws of India · Bhubaneswar, Odisha</p>
+                <p>Laws of India · Gajapati, Odisha</p>
               </div>
             </div>
           </div>

@@ -7,7 +7,6 @@ import {
   Calendar,
   CheckCircle2,
   Mail,
-  MessageSquare,
   RotateCcw,
   X,
 } from 'lucide-react';
@@ -16,7 +15,7 @@ import {
   SITE_CONFIG,
   formatCrores,
   formatLakhs,
-  getWhatsAppHref,
+  getPilotEmailHref,
   hasConfiguredCalendly,
 } from '@/config/site-config';
 import { submitInquiry, type FormSubmitResult } from '@/lib/form-submit';
@@ -107,7 +106,7 @@ export function PricingWorkspace() {
     const subject = `24-Hr Pilot Request (${pilotChoice}) — ${brand}`;
     const bodyText = [
       `Brand / Company: ${brand}`,
-      `Work Email / WhatsApp: ${contact}`,
+      `Work Email: ${contact}`,
       `Monthly GMV Band: ${gmvBand}`,
       `Pilot Choice: ${pilotChoice}`,
       attachedSummary
@@ -133,8 +132,13 @@ export function PricingWorkspace() {
     setSubmitting(false);
   };
 
-  const whatsapp = getWhatsAppHref(
-    `Hi Waterfalls Pilot Desk — Requesting ${pilotChoice} for ${brand || 'our D2C brand'} (GMV Band: ${gmvBand}).${attachedSummary ? ` Estimator: ${attachedSummary}` : ''}`
+  const pilotEmailHref = getPilotEmailHref(
+    `24-Hr Pilot Request (${pilotChoice}) — ${brand || 'D2C Brand'}`,
+    `Hi Waterfalls Pilot Desk,\n\nRequesting ${pilotChoice} for ${brand || 'our D2C brand'} (GMV Band: ${gmvBand}).${attachedSummary ? `\n\nEstimator Summary (Illustrative): ${attachedSummary}` : ''}`
+  );
+  const walkthroughHref = getPilotEmailHref(
+    'Schedule 15-Min Waterfalls Pilot Walkthrough',
+    `Hi Madhav,\n\nI would like to schedule a 15-minute walkthrough for ${brand || 'our D2C brand'} (GMV Band: ${gmvBand}).\nPreferred Time (IST):`
   );
   const calendlyLive = hasConfiguredCalendly();
 
@@ -631,34 +635,19 @@ export function PricingWorkspace() {
 
             <div className="mt-6 space-y-3">
               <a
-                href={whatsapp.href}
-                target={whatsapp.isConfigured ? '_blank' : undefined}
-                rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
+                href={pilotEmailHref}
                 className="flex items-center gap-3 rounded-lg border border-wf-border bg-wf-surface-slate px-4 py-3 text-sm font-medium text-wf-navy-900 hover:bg-slate-100"
               >
-                {whatsapp.isConfigured ? (
-                  <MessageSquare
-                    className="h-5 w-5 text-wf-emerald-recovery"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Mail
-                    className="h-5 w-5 text-wf-blue-text"
-                    aria-hidden="true"
-                  />
-                )}
-                <span>
-                  {whatsapp.isConfigured
-                    ? `WhatsApp Pilot Desk (${whatsapp.label})`
-                    : 'Email Pilot Desk'}
-                </span>
+                <Mail
+                  className="h-5 w-5 text-wf-blue-text"
+                  aria-hidden="true"
+                />
+                <span>Email Pilot Desk ({SITE_CONFIG.contactEmail})</span>
               </a>
 
               <a
                 href={
-                  calendlyLive
-                    ? SITE_CONFIG.calendlyUrl
-                    : `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent('Schedule 15-Min Waterfalls Pilot Walkthrough')}`
+                  calendlyLive ? SITE_CONFIG.calendlyUrl : walkthroughHref
                 }
                 target={calendlyLive ? '_blank' : undefined}
                 rel={calendlyLive ? 'noopener noreferrer' : undefined}
@@ -711,15 +700,15 @@ export function PricingWorkspace() {
                   htmlFor="pilot-contact"
                   className="mb-1 block text-xs font-semibold text-wf-navy-900"
                 >
-                  1. Work Email or WhatsApp Number
+                  1. Work Email
                 </label>
                 <input
                   id="pilot-contact"
-                  type="text"
+                  type="email"
                   required
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="cfo@yourbrand.in or +91 9XXXXXXXXX"
+                  placeholder="cfo@yourbrand.in"
                   className="w-full rounded-lg border border-wf-border px-3 py-2.5 text-sm text-wf-navy-900 focus:border-wf-blue-text focus:outline-none"
                 />
               </div>
@@ -814,17 +803,6 @@ export function PricingWorkspace() {
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Send via Email Client</span>
                     </a>
-                    {whatsapp.isConfigured && (
-                      <a
-                        href={whatsapp.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
-                      >
-                        <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Send via WhatsApp Desk</span>
-                      </a>
-                    )}
                   </div>
                 </div>
               )}

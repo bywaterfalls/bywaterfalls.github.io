@@ -1,10 +1,10 @@
 /**
- * Centralized configuration for Waterfalls (https://bywaterfalls.github.io/).
+ * Centralized configuration for Waterfalls (https://bywaterfalls.com/).
  *
- * All deployment-specific contact endpoints and custom-domain email addresses
- * can be supplied at build time via NEXT_PUBLIC_* environment variables
- * (see .env.example). When WhatsApp, Calendly, or form webhooks are omitted,
- * the UI falls back cleanly to direct email workflows.
+ * Optional build-time overrides can be supplied via NEXT_PUBLIC_* environment
+ * variables (see .env.example). When Calendly or form webhooks are omitted,
+ * all booking and inquiry CTAs route cleanly to pre-filled mailto: links at
+ * madhav@bywaterfalls.com.
  */
 
 export function normalizeBasePath(raw: string): string {
@@ -12,31 +12,28 @@ export function normalizeBasePath(raw: string): string {
   return trimmed ? `/${trimmed}` : '';
 }
 
-const DEFAULT_EMAIL = 'madhavpani2209@gmail.com';
+const PRIMARY_EMAIL = 'madhav@bywaterfalls.com';
 
 export const SITE_CONFIG = {
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') ||
-    'https://bywaterfalls.github.io',
+    'https://bywaterfalls.com',
   basePath: normalizeBasePath(process.env.NEXT_PUBLIC_BASE_PATH ?? ''),
   brandName: 'Waterfalls',
   legalEntity: "Madhav Pani, Sole Proprietor, trading as 'Waterfalls'",
   legalOwner: 'Madhav Pani',
-  location: 'Bhubaneswar, Odisha, India',
-  shortLocation: 'Bhubaneswar, Odisha',
+  location: 'Gajapati, Odisha, India',
+  shortLocation: 'Odisha, India · Pan-India Remote',
 
-  // Override via NEXT_PUBLIC_*_EMAIL once custom-domain mailboxes are live
   contactEmail:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_EMAIL,
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || PRIMARY_EMAIL,
   partnersEmail:
-    process.env.NEXT_PUBLIC_PARTNERS_EMAIL?.trim() || DEFAULT_EMAIL,
+    process.env.NEXT_PUBLIC_PARTNERS_EMAIL?.trim() || PRIMARY_EMAIL,
   privacyEmail:
-    process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || DEFAULT_EMAIL,
+    process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || PRIMARY_EMAIL,
   securityEmail:
-    process.env.NEXT_PUBLIC_SECURITY_EMAIL?.trim() || DEFAULT_EMAIL,
+    process.env.NEXT_PUBLIC_SECURITY_EMAIL?.trim() || PRIMARY_EMAIL,
 
-  // Digits only with country code (e.g. "919XXXXXXXXX")
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '',
   // Full HTTPS scheduling link (e.g. "https://calendly.com/...")
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || '',
   // Full HTTPS Formspree/Web3Forms endpoint URL
@@ -44,8 +41,8 @@ export const SITE_CONFIG = {
   web3formsAccessKey:
     process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || '',
 
-  lastReviewedLabel: 'December 2026',
-  lastReviewedIso: '2026-12-31',
+  lastReviewedLabel: 'January 2027',
+  lastReviewedIso: '2027-01-01',
   ogImagePath: '/Avatar.png',
 } as const;
 
@@ -72,8 +69,9 @@ export const NAV_ITEMS = [
 ] as const;
 
 /**
- * Joins a relative asset or route path against `basePath`, normalizing empty,
- * non-leading-slash, and trailing-slash values without producing double slashes.
+ * Joins a relative asset or route path against `basePath`, stripping trailing
+ * slashes from `basePath` and guaranteeing a single leading slash with zero
+ * double slashes.
  */
 export function withBasePath(
   path: string,
@@ -88,45 +86,6 @@ export function withBasePath(
 export function isPlaceholderValue(value: string): boolean {
   const trimmed = value.trim();
   return !trimmed || trimmed.startsWith('[INSERT_') || trimmed.includes('your_');
-}
-
-export function hasConfiguredWhatsApp(): boolean {
-  return (
-    !isPlaceholderValue(SITE_CONFIG.whatsappNumber) &&
-    /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber.replace(/\D/g, ''))
-  );
-}
-
-export function buildWhatsAppUrl(
-  message: string,
-  fallbackEmail: string = SITE_CONFIG.contactEmail
-): string {
-  const encoded = encodeURIComponent(message);
-  if (hasConfiguredWhatsApp()) {
-    const digits = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
-    return `https://wa.me/${digits}?text=${encoded}`;
-  }
-  return `mailto:${fallbackEmail}?subject=${encodeURIComponent(
-    'Waterfalls Pilot Desk Inquiry'
-  )}&body=${encoded}`;
-}
-
-export function getWhatsAppHref(
-  message: string,
-  fallbackEmail: string = SITE_CONFIG.contactEmail
-): {
-  href: string;
-  isConfigured: boolean;
-  label: string;
-} {
-  const configured = hasConfiguredWhatsApp();
-  return {
-    href: buildWhatsAppUrl(message, fallbackEmail),
-    isConfigured: configured,
-    label: configured
-      ? `+${SITE_CONFIG.whatsappNumber.replace(/\D/g, '')}`
-      : 'Email Pilot Desk',
-  };
 }
 
 export function hasConfiguredCalendly(): boolean {
@@ -148,6 +107,15 @@ export function hasConfiguredFormEndpoint(): boolean {
 
 export function buildMailtoUrl(to: string, subject: string, body: string): string {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function getPilotEmailHref(subject?: string, body?: string): string {
+  return buildMailtoUrl(
+    SITE_CONFIG.contactEmail,
+    subject || 'Waterfalls 24-Hour Pilot Inquiry',
+    body ||
+      'Hi Waterfalls Pilot Desk,\n\nI would like to discuss a read-only, Zero-PII CSV 24-hour pilot for our brand.\n\nBrand:\nMonthly GMV Band:\nPrimary Channels:'
+  );
 }
 
 /**
@@ -174,4 +142,4 @@ export function formatCrores(crores: number): string {
   return `₹${crores.toFixed(2)} Cr`;
 }
 
-export const LEGAL_FOOTER_DISCLOSURE = `© 2026 Waterfalls. Operated by Madhav Pani, Sole Proprietor, trading as "Waterfalls" (Bhubaneswar, Odisha, India). Waterfalls is an independent commercial data-reconciliation and cash-recovery service and is not a practicing Chartered Accountancy firm, statutory auditor, tax practitioner, or legal counsel. Platform names (Amazon.in, Flipkart, Myntra, Nykaa, Meesho, AJIO, Blinkit, Zepto, Swiggy Instamart, Shopify, Shiprocket, Delhivery, XpressBees, Razorpay, Cashfree, PayU, Stripe) are trademarks of their respective owners; Waterfalls independently processes client-exported read-only CSVs and implies no official endorsement or affiliation. All illustrative recovery models and calculators are for planning demonstration only; actual engagements are governed exclusively by signed Master Services Agreements (MSA) or Partner Agreements subject to Bhubaneswar, Odisha jurisdiction. Grievance Officer (IT Rules 2011 / DPDP Act 2023): Madhav Pani · ${SITE_CONFIG.privacyEmail}`;
+export const LEGAL_FOOTER_DISCLOSURE = `© 2027 Waterfalls. Operated by Madhav Pani, Sole Proprietor, trading as "Waterfalls" (Gajapati, Odisha, India). Waterfalls is an independent commercial data-reconciliation and cash-recovery service and is not a practicing Chartered Accountancy firm, statutory auditor, tax practitioner, or legal counsel. Platform names (Amazon.in, Flipkart, Myntra, Nykaa, Meesho, AJIO, Blinkit, Zepto, Swiggy Instamart, Shopify, Shiprocket, Delhivery, XpressBees, Razorpay, Cashfree, PayU, Stripe) are trademarks of their respective owners; Waterfalls independently processes client-exported read-only CSVs and implies no official endorsement or affiliation. All illustrative recovery models and calculators are for planning demonstration only; actual engagements are governed exclusively by signed Master Services Agreements (MSA) or Partner Agreements subject to Gajapati, Odisha jurisdiction. Grievance Officer (IT Rules 2011 / DPDP Act 2023): Madhav Pani · ${SITE_CONFIG.privacyEmail}`;

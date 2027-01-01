@@ -6,11 +6,10 @@ import {
   CheckCircle2,
   FileText,
   Mail,
-  MessageSquare,
   X,
 } from 'lucide-react';
 import { CopyButton } from '@/components/CopyButton';
-import { SITE_CONFIG, getWhatsAppHref } from '@/config/site-config';
+import { SITE_CONFIG } from '@/config/site-config';
 import { submitInquiry, type FormSubmitResult } from '@/lib/form-submit';
 
 const DEAL_REG_TEMPLATE = `To: ${SITE_CONFIG.partnersEmail}
@@ -35,7 +34,7 @@ export function PartnersWorkspace() {
     const subject = `Partner Deal Registration — ${clientBrand} (${track})`;
     const bodyText = [
       `Partner Name / Firm: ${partnerName}`,
-      `Partner Email / WhatsApp: ${partnerContact}`,
+      `Partner Work Email: ${partnerContact}`,
       `Client Brand Name: ${clientBrand}`,
       `Selected Track: ${track}`,
       '',
@@ -56,10 +55,6 @@ export function PartnersWorkspace() {
     setResult(res);
     setSubmitting(false);
   };
-
-  const whatsapp = getWhatsAppHref(
-    `Hi Waterfalls Partner Desk — Submitting deal registration for ${clientBrand || '[Client Brand]'} under ${track}.`
-  );
 
   return (
     <>
@@ -153,15 +148,15 @@ export function PartnersWorkspace() {
                 htmlFor="partner-contact"
                 className="mb-1 block text-xs font-semibold text-wf-navy-900"
               >
-                2. Work Email or WhatsApp Number
+                2. Work Email
               </label>
               <input
                 id="partner-contact"
-                type="text"
+                type="email"
                 required
                 value={partnerContact}
                 onChange={(e) => setPartnerContact(e.target.value)}
-                placeholder="partner@firm.in or +91 9XXXXXXXXX"
+                placeholder="partner@firm.in"
                 className="w-full rounded-lg border border-wf-border px-3 py-2.5 text-sm text-wf-navy-900 focus:border-wf-blue-text focus:outline-none"
               />
             </div>
@@ -238,17 +233,6 @@ export function PartnersWorkspace() {
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Send via Email Client</span>
                   </a>
-                  {whatsapp.isConfigured && (
-                    <a
-                      href={whatsapp.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-wf-border bg-white px-3 py-1.5 font-semibold text-wf-emerald-text hover:bg-wf-surface-slate"
-                    >
-                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send via WhatsApp Desk</span>
-                    </a>
-                  )}
                 </div>
               </div>
             )}
@@ -334,7 +318,7 @@ export function PartnersWorkspace() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-wf-emerald-recovery" aria-hidden="true" />
-                  <span><strong>Operator &amp; Jurisdiction:</strong> Madhav Pani, Sole Proprietor, trading as &ldquo;Waterfalls&rdquo; (Bhubaneswar, Odisha, India). Exclusive jurisdiction: Bhubaneswar, Odisha.</span>
+                  <span><strong>Operator &amp; Jurisdiction:</strong> Madhav Pani, Sole Proprietor, trading as &ldquo;Waterfalls&rdquo; (Gajapati, Odisha, India). Exclusive jurisdiction: Gajapati, Odisha.</span>
                 </li>
               </ul>
             </div>

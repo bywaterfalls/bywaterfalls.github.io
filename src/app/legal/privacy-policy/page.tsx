@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
       <section className="dark-surface bg-wf-navy-900 py-12 text-white">
         <div className="wf-container max-w-4xl">
           <p className="font-mono text-xs uppercase tracking-wider text-wf-blue-brand">
-            Legal &amp; Data Protection · Effective December 2026
+            Legal &amp; Data Protection · Effective January 2027
           </p>
           <h1 className="mt-2 text-3xl font-semibold">
             Privacy Policy &amp; DPDP Act Notice
@@ -76,8 +76,8 @@ export default function PrivacyPolicyPage() {
                       Website &amp; Business Contact Data
                     </td>
                     <td className="px-4 py-3">
-                      Work email, WhatsApp number, brand name, GMV band, and
-                      partner registration emails submitted voluntarily.
+                      Work email, brand name, GMV band, and partner
+                      registration emails submitted voluntarily.
                     </td>
                     <td className="px-4 py-3">
                       Used strictly to respond to pilot, partner, or KYC

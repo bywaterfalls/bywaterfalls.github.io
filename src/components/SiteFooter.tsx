@@ -1,16 +1,8 @@
 import Link from 'next/link';
 import { BrandMark } from '@/components/BrandMark';
-import {
-  LEGAL_FOOTER_DISCLOSURE,
-  SITE_CONFIG,
-  getWhatsAppHref,
-} from '@/config/site-config';
+import { LEGAL_FOOTER_DISCLOSURE, SITE_CONFIG } from '@/config/site-config';
 
 export function SiteFooter() {
-  const whatsapp = getWhatsAppHref(
-    'Hi Waterfalls Pilot Desk — I would like to discuss a 24-hour read-only CSV audit.'
-  );
-
   return (
     <footer className="dark-surface bg-wf-navy-900 text-slate-300 no-print">
       <div className="wf-container py-14">
@@ -148,19 +140,6 @@ export function SiteFooter() {
                   className="text-wf-blue-brand hover:underline"
                 >
                   {SITE_CONFIG.contactEmail}
-                </a>
-              </p>
-              <p>
-                Desk:{' '}
-                <a
-                  href={whatsapp.href}
-                  target={whatsapp.isConfigured ? '_blank' : undefined}
-                  rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
-                  className="text-wf-emerald-darkmode hover:underline"
-                >
-                  {whatsapp.isConfigured
-                    ? `WhatsApp (${whatsapp.label})`
-                    : 'Email Pilot Desk'}
                 </a>
               </p>
               <p className="text-slate-400">{SITE_CONFIG.shortLocation}</p>

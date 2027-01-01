@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bywaterfalls.github.io/sitemap.xml
+Sitemap: https://bywaterfalls.com/sitemap.xml

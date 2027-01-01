@@ -24,8 +24,8 @@ export function BrandMark({ inverted = false }: { inverted?: boolean }) {
     <img
       src={withBasePath('/Waterfalls.png')}
       alt="Waterfalls"
-      width={891}
-      height={148}
+      width={884}
+      height={140}
       className="h-7 w-auto shrink-0 object-contain md:h-8"
     />
   );

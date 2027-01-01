@@ -65,7 +65,7 @@ export function getOrganizationNode() {
     email: SITE_CONFIG.contactEmail,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bhubaneswar',
+      addressLocality: 'Gajapati',
       addressRegion: 'Odisha',
       addressCountry: 'IN',
     },

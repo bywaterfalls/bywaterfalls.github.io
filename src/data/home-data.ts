@@ -300,12 +300,12 @@ export const CFO_FAQS = [
   },
   {
     q: 'Is Waterfalls a CA firm, statutory auditor, or tax/legal advisor?',
-    a: 'No. Waterfalls (operated by Madhav Pani, Sole Proprietor, Bhubaneswar, Odisha) is strictly an independent commercial data-reconciliation and cash-recovery service. We do not issue audit opinions, file GST/income-tax returns, perform statutory attestations under the CA Act 1949, or provide legal advice.',
+    a: 'No. Waterfalls (operated by Madhav Pani, Sole Proprietor, Gajapati, Odisha) is strictly an independent commercial data-reconciliation and cash-recovery service. We do not issue audit opinions, file GST/income-tax returns, perform statutory attestations under the CA Act 1949, or provide legal advice.',
   },
 ] as const;
 
 export const SAMPLE_CSV_GUIDE_CONTENT = `ANNEX B-1 ZERO-PII SAMPLE CSV SCHEMA & PRE-UPLOAD CHECKLIST (WATERFALLS)
-Operated by Madhav Pani, Sole Proprietor, trading as "Waterfalls" (Bhubaneswar, Odisha, India)
+Operated by Madhav Pani, Sole Proprietor, trading as "Waterfalls" (Gajapati, Odisha, India)
 Note: Illustrative template only. Strip ALL buyer PII columns before uploading any file.
 
 --- SAMPLE RETAINED HEADERS & SYNTHETIC ROWS ---
@@ -324,7 +324,7 @@ razorpay_pg,order_P9xK4mN000001,NA,NA,pay_P9xK4mN000001,UTIBN2600004402,2026-12-
 - password / otp / api_secret / session_token (NEVER export or share)
 
 --- DAY-0 TO DAY-60 RECONCILIATION CHECKLIST ---
-[ ] Verify headers locally at https://bywaterfalls.github.io/security/#zero-pii
+[ ] Verify headers locally at https://bywaterfalls.com/security/#zero-pii
 [ ] Freeze Day-0 baseline open tickets and auto-reimbursements
 [ ] Confirm read-only CSVs contain zero consumer PII
 [ ] Receive Order-ID/AWB claim file within 24-hour SLA

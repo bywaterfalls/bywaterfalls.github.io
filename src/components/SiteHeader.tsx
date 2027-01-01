@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, Menu, MessageSquare, X } from 'lucide-react';
+import { Mail, Menu, X } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
-import { NAV_ITEMS, getWhatsAppHref } from '@/config/site-config';
+import { NAV_ITEMS, getPilotEmailHref } from '@/config/site-config';
 
 function normalizeRoute(value: string): string {
   const trimmed = value.trim().replace(/\/+$/, '');
@@ -15,15 +15,13 @@ function normalizeRoute(value: string): string {
 export function SiteHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const pathname = usePathname() || '/';
-  const whatsapp = getWhatsAppHref(
-    'Hi Waterfalls Pilot Desk — I would like to discuss a read-only Zero-PII CSV 24-hour pilot.'
-  );
+  const pilotEmailHref = getPilotEmailHref();
 
   const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
     if (href.startsWith('/#')) return false;
     const current = normalizeRoute(pathname);
     const target = normalizeRoute(href);
-    if (target === '/') return current === '/';
     return current === target || current.startsWith(`${target}/`);
   };
 
@@ -136,29 +134,15 @@ export function SiteHeader() {
                 Start 24-Hr Pilot
               </Link>
               <a
-                href={whatsapp.href}
-                target={whatsapp.isConfigured ? '_blank' : undefined}
-                rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
+                href={pilotEmailHref}
                 onClick={() => setDrawerOpen(false)}
-                className="wf-btn-secondary-light w-full text-sm text-wf-emerald-text"
+                className="wf-btn-secondary-light w-full text-sm text-wf-navy-900"
               >
-                {whatsapp.isConfigured ? (
-                  <>
-                    <MessageSquare
-                      className="h-4 w-4 text-wf-emerald-recovery"
-                      aria-hidden="true"
-                    />
-                    <span>WhatsApp Pilot Desk</span>
-                  </>
-                ) : (
-                  <>
-                    <Mail
-                      className="h-4 w-4 text-wf-blue-text"
-                      aria-hidden="true"
-                    />
-                    <span>Email Pilot Desk</span>
-                  </>
-                )}
+                <Mail
+                  className="h-4 w-4 text-wf-blue-text"
+                  aria-hidden="true"
+                />
+                <span>Email Pilot Desk</span>
               </a>
             </div>
           </nav>

@@ -20,13 +20,20 @@ export const metadata: Metadata = {
     'Recover 1–4% of monthly GMV via read-only, Zero-PII CSV exports from Indian marketplaces, Quick Commerce, 3PLs, and payment gateways in 24 hours.',
   icons: {
     icon: [
+      { url: withBasePath('/favicon.ico'), sizes: '16x16 32x32 48x48' },
       {
         url: withBasePath('/Avatar.png'),
         type: 'image/png',
         sizes: '1080x1080',
       },
     ],
-    apple: [{ url: withBasePath('/Avatar.png'), sizes: '1080x1080' }],
+    apple: [
+      {
+        url: withBasePath('/apple-touch-icon.png'),
+        type: 'image/png',
+        sizes: '180x180',
+      },
+    ],
   },
 };
 

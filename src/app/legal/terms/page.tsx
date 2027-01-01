@@ -10,7 +10,7 @@ import {
 export const metadata = createPageMetadata({
   title: 'Website Terms of Use',
   description:
-    'Terms governing use of bywaterfalls.github.io: Sole Proprietorship disclosure, MSA precedence, illustrative models, and Bhubaneswar jurisdiction.',
+    'Terms governing use of bywaterfalls.com: Sole Proprietorship disclosure, MSA precedence, illustrative models, and Gajapati jurisdiction.',
   path: '/legal/terms/',
 });
 
@@ -29,7 +29,7 @@ export default function TermsPage() {
       <section className="dark-surface bg-wf-navy-900 py-12 text-white">
         <div className="wf-container max-w-4xl">
           <p className="font-mono text-xs uppercase tracking-wider text-wf-blue-brand">
-            Legal · Effective December 2026
+            Legal · Effective January 2027
           </p>
           <h1 className="mt-2 text-3xl font-semibold">Website Terms of Use</h1>
           <p className="mt-2 text-sm text-slate-300">
@@ -119,7 +119,7 @@ export default function TermsPage() {
               These Terms of Use are governed by the laws of India. Any dispute
               arising from use of this website shall be subject to the exclusive
               jurisdiction of the competent courts located in{' '}
-              <strong>Bhubaneswar, Odisha, India</strong>.
+              <strong>Gajapati, Odisha, India</strong>.
             </p>
           </section>
         </div>

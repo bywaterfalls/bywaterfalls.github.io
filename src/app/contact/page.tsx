@@ -4,13 +4,12 @@ import {
   Building2,
   Calendar,
   Mail,
-  MessageSquare,
   ShieldCheck,
 } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import {
   SITE_CONFIG,
-  getWhatsAppHref,
+  getPilotEmailHref,
   hasConfiguredCalendly,
 } from '@/config/site-config';
 import {
@@ -22,7 +21,7 @@ import {
 export const metadata = createPageMetadata({
   title: 'Contact & Pilot Desk',
   description:
-    'Reach Waterfalls directly for 24-hour pilot onboarding, partner deal registration, security packets, or DPDP grievance queries. Bhubaneswar, Odisha.',
+    'Reach Waterfalls directly for 24-hour pilot onboarding, partner deal registration, security packets, or DPDP grievance queries. Gajapati, Odisha.',
   path: '/contact/',
 });
 
@@ -34,8 +33,13 @@ const jsonLd = buildJsonLdGraph([
 ]);
 
 export default function ContactPage() {
-  const whatsapp = getWhatsAppHref(
-    'Hi Waterfalls Pilot Desk — I have an inquiry about a 24-hour read-only CSV audit or vendor KYC packet.'
+  const pilotEmailHref = getPilotEmailHref(
+    'Waterfalls 24-Hour Pilot / Vendor KYC Inquiry',
+    'Hi Waterfalls Pilot Desk,\n\nI would like to discuss a read-only, Zero-PII CSV 24-hour pilot or request the vendor KYC packet.\n\nBrand / Firm:\nMonthly GMV Band:\nPrimary Channels:'
+  );
+  const walkthroughHref = getPilotEmailHref(
+    'Schedule 15-Min Walkthrough — Waterfalls',
+    'Hi Madhav,\n\nPlease share two available slots for a 15-minute walkthrough covering Annex B-1 column stripping, Day-0 exclusions, and our channel mix.\n\nBrand / Firm:\nPreferred Time (IST):'
   );
   const calendlyLive = hasConfiguredCalendly();
 
@@ -46,52 +50,53 @@ export default function ContactPage() {
       <section className="dark-surface bg-wf-navy-900 py-14 text-white lg:py-16">
         <div className="wf-container">
           <p className="inline-flex items-center rounded-full border border-sky-400/35 bg-wf-navy-800 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-wf-blue-brand">
-            DIRECT DESK · BHUBANESWAR, ODISHA, INDIA
+            DIRECT DESK · GAJAPATI, ODISHA, INDIA
           </p>
           <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             Contact &amp; Pilot Desk
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
-            Direct email desks, 1:1 WhatsApp escalation, and transparent Sole
-            Proprietorship vendor profile details for finance, legal, and
-            procurement teams.
+            Direct email desk routing and transparent Sole Proprietorship vendor
+            profile details for finance, legal, and procurement teams.
           </p>
         </div>
       </section>
 
       <section className="border-b border-wf-border bg-wf-surface-slate py-14">
         <div className="wf-container grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Email Desks + WhatsApp + Calendly */}
+          {/* Email Desks + Direct Pilot / Walkthrough */}
           <div className="space-y-6 lg:col-span-7">
             <div className="wf-card p-6">
               <h2 className="text-lg font-semibold text-wf-navy-900">
                 Direct Email Desks
               </h2>
               <p className="mt-1 text-xs text-wf-ink-muted">
-                All desks route directly to the operating founder desk until
-                custom-domain role aliases are provisioned.
+                Every inquiry routes directly to the operating founder desk at{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="font-mono text-wf-blue-text hover:underline"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+                .
               </p>
 
               <div className="mt-4 divide-y divide-wf-border text-sm">
                 {[
                   {
                     role: 'Pilot & General Inquiries',
-                    aliasNote: 'hello@yourdomain.com (planned)',
                     email: SITE_CONFIG.contactEmail,
                   },
                   {
                     role: 'Partner Deal Registration (Track A / Track B)',
-                    aliasNote: 'partners@yourdomain.com (planned)',
                     email: SITE_CONFIG.partnersEmail,
                   },
                   {
                     role: 'Security, Annex B-1 & Breach Notice Desk',
-                    aliasNote: 'security@yourdomain.com (planned)',
                     email: SITE_CONFIG.securityEmail,
                   },
                   {
                     role: 'Privacy & DPDP Grievance Officer',
-                    aliasNote: 'privacy@yourdomain.com (planned)',
                     email: SITE_CONFIG.privacyEmail,
                   },
                 ].map((desk) => (
@@ -99,16 +104,9 @@ export default function ContactPage() {
                     key={desk.role}
                     className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center"
                   >
-                    <div>
-                      <p className="font-semibold text-wf-navy-900">
-                        {desk.role}
-                      </p>
-                      <p className="text-[11px] text-wf-ink-muted">
-                        Future alias: {desk.aliasNote}
-                      </p>
-                    </div>
+                    <p className="font-semibold text-wf-navy-900">{desk.role}</p>
                     <a
-                      href={`mailto:${desk.email}`}
+                      href={`mailto:${desk.email}?subject=${encodeURIComponent(desk.role)}`}
                       className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-wf-blue-text hover:underline"
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,14 +120,12 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="wf-card flex flex-col justify-between p-5">
                 <div>
-                  <MessageSquare
+                  <Mail
                     className="h-5 w-5 text-wf-emerald-recovery"
                     aria-hidden="true"
                   />
                   <h3 className="mt-3 text-base font-semibold text-wf-navy-900">
-                    {whatsapp.isConfigured
-                      ? '1:1 WhatsApp Desk'
-                      : 'Direct Pilot Desk'}
+                    Direct Pilot Desk
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-wf-ink-body">
                     Fastest route for active 3–7 day expiry batches and
@@ -137,14 +133,10 @@ export default function ContactPage() {
                   </p>
                 </div>
                 <a
-                  href={whatsapp.href}
-                  target={whatsapp.isConfigured ? '_blank' : undefined}
-                  rel={whatsapp.isConfigured ? 'noopener noreferrer' : undefined}
-                  className="wf-btn-secondary-light mt-4 w-full text-xs font-semibold text-wf-emerald-text"
+                  href={pilotEmailHref}
+                  className="wf-btn-secondary-light mt-4 w-full text-xs font-semibold text-wf-navy-900"
                 >
-                  {whatsapp.isConfigured
-                    ? 'Open WhatsApp Desk'
-                    : 'Email Pilot Desk'}
+                  Email Pilot Desk
                 </a>
               </div>
 
@@ -164,9 +156,7 @@ export default function ContactPage() {
                 </div>
                 <a
                   href={
-                    calendlyLive
-                      ? SITE_CONFIG.calendlyUrl
-                      : `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent('Schedule 15-Min Walkthrough — Waterfalls')}`
+                    calendlyLive ? SITE_CONFIG.calendlyUrl : walkthroughHref
                   }
                   target={calendlyLive ? '_blank' : undefined}
                   rel={calendlyLive ? 'noopener noreferrer' : undefined}
@@ -207,7 +197,7 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 py-3">
-                  <dt className="text-wf-ink-muted">Registered City</dt>
+                  <dt className="text-wf-ink-muted">Registered Location</dt>
                   <dd className="text-right font-medium text-wf-navy-900">
                     {SITE_CONFIG.location}
                   </dd>
